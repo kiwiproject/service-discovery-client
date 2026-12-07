@@ -4,7 +4,7 @@
     <parent>
         <groupId>org.kiwiproject</groupId>
         <artifactId>kiwi-parent</artifactId>
-        <version>3.0.46</version>
+        <version>3.0.47</version>
     </parent>
 
     <artifactId>service-discovery-client</artifactId>
@@ -27,16 +27,16 @@
 
     <properties>
         <!-- Versions for required dependencies -->
-        <kiwi.version>5.4.1</kiwi.version>
-        <kiwi-bom.version>3.3.6</kiwi-bom.version>
+        <kiwi.version>5.5.0</kiwi.version>
+        <kiwi-bom.version>3.3.7</kiwi-bom.version>
 
         <!-- Versions for provided dependencies -->
-        <consul-client.version>1.12.2</consul-client.version>
-        <retrying-again.version>2.1.15</retrying-again.version>
+        <consul-client.version>1.12.3</consul-client.version>
+        <retrying-again.version>2.1.16</retrying-again.version>
 
         <!-- Versions for test dependencies -->
-        <kiwi-beta.version>3.1.0</kiwi-beta.version>
-        <kiwi-test.version>4.3.0</kiwi-test.version>
+        <kiwi-beta.version>3.2.0</kiwi-beta.version>
+        <kiwi-test.version>4.4.0</kiwi-test.version>
 
         <!-- Sonar properties -->
         <sonar.projectKey>kiwiproject_service-discovery-client</sonar.projectKey>

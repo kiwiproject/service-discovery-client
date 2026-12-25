@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
-import org.kiwiproject.jackson.ser.ListToCsvStringDeserializer;
+import org.kiwiproject.jackson.deser.ListToCsvStringDeserializer;
 import org.slf4j.event.Level;
 
 import java.util.List;

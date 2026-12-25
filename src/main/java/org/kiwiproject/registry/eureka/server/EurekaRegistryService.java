@@ -36,8 +36,6 @@ import org.kiwiproject.retry.SimpleRetryer;
 
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.TemporalAccessor;
-import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -53,14 +51,9 @@ import java.util.function.Supplier;
 public class EurekaRegistryService implements RegistryService {
 
     /**
-     * @implNote Need to specify the override zone via {@link DateTimeFormatter#withZone(ZoneId)}, otherwise when trying
-     * to format a {@link Date} the formatter will fail with the error:
-     * {@code "java.time.temporal.UnsupportedTemporalTypeException: Unsupported field: YearOfEra"}
-     * <p>
-     * This is because {@link DateTimeFormatter#format(TemporalAccessor)} accepts a {@link java.time.temporal.TemporalAccessor}
-     * of which {@link Date} is definitely not an instance. You therefore need to convert the Date to an Instant and
-     * then call format. However, a time zone is required to format an Instant, thus this is an easy way to do it
-     * globally for any Date instance that is converted to an Instant.
+     * @implNote The override zone set via {@link DateTimeFormatter#withZone(ZoneId)} is required because
+     * an {@link java.time.Instant} has no time zone. Without it, formatting an Instant fails with
+     * {@code "java.time.temporal.UnsupportedTemporalTypeException: Unsupported field: YearOfEra"}.
      */
     @VisibleForTesting
     static final DateTimeFormatter APP_TIMESTAMP_FORMATTER = DateTimeFormatter.ofPattern("yyyyMMddHHmmss.SSS").withZone(UTC);

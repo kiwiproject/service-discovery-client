@@ -18,7 +18,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.kiwiproject.base.KiwiEnvironment;
-import org.kiwiproject.beta.test.jersey.ws.rs.JakartaRestTestHelpers;
 import org.kiwiproject.registry.eureka.common.EurekaInstance;
 import org.kiwiproject.registry.eureka.common.EurekaRestClient;
 import org.kiwiproject.registry.eureka.config.EurekaRegistrationConfig;
@@ -27,6 +26,7 @@ import org.kiwiproject.registry.model.Port;
 import org.kiwiproject.registry.model.ServiceInstance;
 import org.kiwiproject.registry.model.ServicePaths;
 import org.kiwiproject.retry.SimpleRetryer;
+import org.kiwiproject.test.jaxrs.JakartaRestTestHelpers;
 
 import java.time.Instant;
 import java.util.List;
@@ -313,7 +313,6 @@ class EurekaRegistryServiceTest {
     
     }
 
-    @SuppressWarnings("UnstableApiUsage")
     private static Response simulateInbound(Response outboundResponse) {
         return JakartaRestTestHelpers.toInboundResponse(outboundResponse);
     }

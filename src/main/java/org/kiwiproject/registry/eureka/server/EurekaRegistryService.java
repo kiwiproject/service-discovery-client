@@ -216,11 +216,6 @@ public class EurekaRegistryService implements RegistryService {
         var registeredInstanceFromEureka = waitForInstanceToBeRegistered(appId, serviceToRegister.getHostName());
         LOG.trace("Received instance registered with Eureka: {}", registeredInstanceFromEureka);
 
-        // I'm pretty sure this can never happen since waitForInstanceToBeRegistered will throw an exception after the retries run out
-        if (isNull(registeredInstanceFromEureka)) {
-            return null;
-        }
-
         registeredInstance.set(registeredInstanceFromEureka);
         LOG.info("Successful registration of app {}, instance {} with vip address {}",
                 registeredInstanceFromEureka.getApp(), registeredInstanceFromEureka.getInstanceId(), registeredInstanceFromEureka.getVipAddress());
